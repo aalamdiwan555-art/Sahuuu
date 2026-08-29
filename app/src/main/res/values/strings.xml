@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Autopilot</string>
+    <string name="accessibility_service_description">Reads Rapido Captain ride offers and accepts price matches</string>
+    <string-array name="accept_labels">
+        <item>Accept</item>
+        <item>स्वीकार करें</item>
+        <item>ಸ್ವೀಕರಿಸಿ</item>
+        <item>అంగీకరించండి</item>
+        <item>ஏற்றுக்கொள்</item>
+        <item>গ্রহণ করুন</item>
+        <item>स्वीकारा</item>
+        <item>സ്വീകരിക്കുക</item>
+    </string-array>
+</resources>
