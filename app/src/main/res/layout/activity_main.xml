@@ -12,27 +12,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp"
-            android:gravity="center_horizontal">
+            android:padding="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Autopilot"
-                android:textSize="22sp"
+                android:textSize="28sp"
                 android:textStyle="bold"
-                android:layout_marginTop="32dp"
-                android:layout_marginBottom="4dp" />
+                android:layout_marginTop="24dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Rapido Captain • price matching only"
-                android:textSize="12sp"
-                android:textColor="#888888"
+                android:text="Rapido Captain price matching"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="4dp"
                 android:layout_marginBottom="20dp" />
 
-            <!-- Status indicators -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -64,7 +62,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Enable Notification Access"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
 
             <Button
                 android:id="@+id/btnGrantAccessibility"
@@ -74,46 +72,36 @@
                 android:layout_marginBottom="24dp" />
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Price matching"
+                android:text="Minimum price to accept"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="6dp" />
 
-            <LinearLayout
+            <EditText
+                android:id="@+id/etMinPrice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="8dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Minimum price to accept:" />
-                <EditText
-                    android:id="@+id/etMinPrice"
-                    android:layout_width="60dp"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:inputType="numberDecimal"
-                    android:gravity="center" />
-            </LinearLayout>
+                android:hint="Enter minimum fare"
+                android:text="0"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="10dp" />
 
             <Button
                 android:id="@+id/btnSaveSettings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Save Price Rule"
-                android:layout_marginBottom="24dp" />
+                android:layout_marginBottom="20dp" />
 
             <TextView
                 android:id="@+id/tvBotStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Bot Status: Waiting for setup..."
+                android:text="Autopilot Status: Setup required above"
                 android:textSize="14sp"
-                android:textColor="#888888" />
+                android:textColor="#555555" />
 
             <TextView
                 android:id="@+id/tvLastAction"
@@ -121,39 +109,31 @@
                 android:layout_height="wrap_content"
                 android:text="Last action: none"
                 android:textSize="12sp"
-                android:textColor="#AAAAAA"
-                android:layout_marginTop="8dp" />
+                android:textColor="#777777"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="20dp" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#DDDDDD"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Live log panel -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="4dp">
+                android:layout_marginBottom="6dp">
+
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Live Log"
+                    android:text="Activity log"
                     android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:textColor="#333333" />
+                    android:textStyle="bold" />
+
                 <Button
                     android:id="@+id/btnClearLog"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
+                    android:layout_height="wrap_content"
                     android:text="Clear"
-                    android:textSize="11sp"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <ScrollView
@@ -161,53 +141,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
                 android:background="#111111"
-                android:padding="8dp"
-                android:layout_marginBottom="24dp">
+                android:padding="8dp">
+
                 <TextView
                     android:id="@+id/tvLog"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text=""
                     android:textSize="11sp"
                     android:textColor="#00FF00"
                     android:fontFamily="monospace" />
             </ScrollView>
-
-            <!-- Contact footer -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#DDDDDD"
-                android:layout_marginBottom="12dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Support"
-                android:textSize="12sp"
-                android:textColor="#AAAAAA"
-                android:layout_marginBottom="4dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="theteamnak.com"
-                android:textSize="13sp"
-                android:textColor="#1565C0"
-                android:layout_marginBottom="2dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="+92 304 2019543"
-                android:textSize="13sp"
-                android:textColor="#333333"
-                android:layout_marginBottom="24dp" />
-
         </LinearLayout>
     </ScrollView>
 
-    <!-- Expiry overlay -->
     <LinearLayout
         android:id="@+id/expiredOverlay"
         android:layout_width="match_parent"
@@ -230,42 +176,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Your free trial has expired.\nContact us to continue using the bot."
+            android:text="Contact support to continue using Autopilot."
             android:textSize="15sp"
             android:textColor="#CCCCCC"
-            android:gravity="center"
-            android:layout_marginBottom="32dp" />
-
-        <View
-            android:layout_width="60dp"
-            android:layout_height="1dp"
-            android:background="#444444"
-            android:layout_marginBottom="28dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="theteamnak.com"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#64B5F6"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="+92 304 2019543"
-            android:textSize="16sp"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="WhatsApp / Call"
-            android:textSize="12sp"
-            android:textColor="#888888" />
-
+            android:gravity="center" />
     </LinearLayout>
-
 </FrameLayout>
