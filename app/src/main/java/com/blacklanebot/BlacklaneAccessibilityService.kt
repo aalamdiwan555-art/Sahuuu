@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.Intent
 import android.graphics.Path
 import android.os.Build
 import android.os.Handler
@@ -37,15 +38,30 @@ class BlacklaneAccessibilityService : AccessibilityService() {
 
     fun onOfferNotificationReceived() {
         pendingOfferCheck = true
-        Log.i(TAG, "Offer notification received — opening notification shade to tap it")
-        // Open notification shade and tap the Rapido notification (bypasses startActivity restrictions)
+        handler.removeCallbacksAndMessages(null)
+        Log.i(TAG, "Offer notification received — returning home and opening Rapido Captain")
         handler.postDelayed({
-            performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS)
-            handler.postDelayed({ tapBlacklaneNotification() }, 1000)
-        }, 500)
+            performGlobalAction(GLOBAL_ACTION_HOME)
+            handler.postDelayed({ openRapidoCaptain() }, 450)
+        }, 150)
     }
 
-    private fun tapBlacklaneNotification() {
+    private fun openRapidoCaptain() {
+        val launchIntent = packageManager.getLaunchIntentForPackage(BotConfig.RAPIDO_CAPTAIN_PACKAGE)
+        if (launchIntent != null) {
+            launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivity(launchIntent)
+            Log.i(TAG, "Rapido Captain opened directly")
+            handler.postDelayed({ scanOffersScreen() }, 1800)
+            return
+        }
+
+        Log.i(TAG, "Rapido Captain launch intent unavailable — using notification shade fallback")
+        performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS)
+        handler.postDelayed({ tapRapidoNotification() }, 1000)
+    }
+
+    private fun tapRapidoNotification() {
         val root = rootInActiveWindow ?: return
         val rootPkg = root.packageName?.toString() ?: ""
         // Notification shade is hosted by systemui
@@ -56,7 +72,7 @@ class BlacklaneAccessibilityService : AccessibilityService() {
             return
         }
         // Find the Rapido Captain notification and tap it
-        val notifNode = findBlacklaneNotification(root)
+        val notifNode = findRapidoNotification(root)
         if (notifNode != null) {
             Log.i(TAG, "Tapping Rapido Captain notification in shade")
             notifNode.performAction(AccessibilityNodeInfo.ACTION_CLICK)
@@ -68,7 +84,7 @@ class BlacklaneAccessibilityService : AccessibilityService() {
         }
     }
 
-    private fun findBlacklaneNotification(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+    private fun findRapidoNotification(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
         val text = (root.text?.toString() ?: "") + (root.contentDescription?.toString() ?: "")
         if (text.contains("rapido", ignoreCase = true) ||
             text.contains("new offer", ignoreCase = true) ||
@@ -77,7 +93,7 @@ class BlacklaneAccessibilityService : AccessibilityService() {
             if (root.isClickable) return root
         }
         for (i in 0 until root.childCount) {
-            val found = findBlacklaneNotification(root.getChild(i) ?: continue)
+            val found = findRapidoNotification(root.getChild(i) ?: continue)
             if (found != null) return found
         }
         return null
@@ -174,11 +190,7 @@ class BlacklaneAccessibilityService : AccessibilityService() {
                         BotLogger.log(this, "SKIP — too soon after last accept")
                         continue
                     }
-                    val r = android.graphics.Rect()
-                    acceptNode.getBoundsInScreen(r)
-                    if (!r.isEmpty) {
-                        Log.i(TAG, "Tapping accept at (${r.centerX()},${r.centerY()})")
-                        performTap(r.centerX().toFloat(), r.centerY().toFloat())
+                        if (clickAcceptNode(acceptNode)) {
                         lastAcceptTime = now
                         pendingOfferCheck = false
                         BotLogger.log(this, "ACCEPTED — price matched")
@@ -186,9 +198,7 @@ class BlacklaneAccessibilityService : AccessibilityService() {
                         showAcceptedPopup(snippet)
                         accepted = true
                         break
-                    } else {
-                        BotLogger.log(this, "ACCEPT FAILED — button off screen")
-                    }
+                        else BotLogger.log(this, "ACCEPT FAILED — button not clickable")
                 }
             }
         }
@@ -218,6 +228,25 @@ class BlacklaneAccessibilityService : AccessibilityService() {
         dispatchGesture(gesture, null, null)
     }
 
+    private fun clickAcceptNode(node: AccessibilityNodeInfo): Boolean {
+        var candidate: AccessibilityNodeInfo? = node
+        while (candidate != null) {
+            if (candidate.isClickable && candidate.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+                Log.i(TAG, "Clicked accept node with ACTION_CLICK")
+                return true
+            }
+            candidate = candidate.parent
+        }
+
+        val bounds = android.graphics.Rect()
+        node.getBoundsInScreen(bounds)
+        if (bounds.isEmpty || bounds.width() < 2 || bounds.height() < 2) return false
+
+        Log.i(TAG, "Click action unavailable — tapping accept at (${bounds.centerX()},${bounds.centerY()})")
+        performTap(bounds.centerX().toFloat(), bounds.centerY().toFloat())
+        return true
+    }
+
     private fun notifyMainActivity(message: String) {
         val intent = android.content.Intent("com.autopilot.driver.BOT_ACTION")
         intent.putExtra("message", message)
@@ -245,4 +274,5 @@ class BlacklaneAccessibilityService : AccessibilityService() {
     override fun onInterrupt() {
         Log.i(TAG, "Service interrupted")
     }
-}
+    }
+    
